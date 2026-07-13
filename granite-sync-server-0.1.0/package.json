@@ -1,0 +1,16 @@
+{
+  "name": "granite-sync-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Standalone zero-knowledge sync server for Granite Notes",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs serve",
+    "init": "node server.mjs init",
+    "doctor": "node server.mjs doctor",
+    "admin-token": "node server.mjs admin-token"
+  }
+}

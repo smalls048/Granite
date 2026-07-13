@@ -1,0 +1,24 @@
+services:
+  granite-sync:
+    build: .
+    container_name: granite-sync
+    restart: unless-stopped
+    init: true
+    environment:
+      GRANITE_DATA_DIR: /data
+      GRANITE_HOST: 0.0.0.0
+      GRANITE_PORT: 4789
+      GRANITE_PUBLIC_URL: ${GRANITE_PUBLIC_URL:-http://127.0.0.1:4789}
+      GRANITE_ALLOWED_ORIGINS: ${GRANITE_ALLOWED_ORIGINS:-http://127.0.0.1:4173,http://localhost:4173}
+    ports:
+      - "127.0.0.1:4789:4789"
+    volumes:
+      - granite-sync-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  granite-sync-data:
+
